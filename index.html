@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meshy — Template Module Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ TOP NAV ============ -->
+  <header class="topnav">
+    <div class="topnav-left">
+      <div class="logo" data-go="home">⬢ Meshy</div>
+      <nav class="nav-links" id="topnav-links">
+        <a class="nav-link" data-nav="workspace">Workspace ▾</a>
+        <a class="nav-link" data-nav="community" data-go="home">Community</a>
+        <a class="nav-link" data-nav="templates" data-go="templates">Template</a>
+        <a class="nav-link" data-nav="api">API ▾</a>
+        <a class="nav-link" data-nav="learn">Learn ▾</a>
+        <a class="nav-link" data-nav="resources">Resources ▾</a>
+        <a class="nav-link" data-nav="lab">Creative Lab</a>
+      </nav>
+    </div>
+    <div class="topnav-right">
+      <span class="credits">⚡ 1,240</span>
+      <span class="icon-btn">🔔</span>
+      <span class="icon-btn">⚙</span>
+      <span class="avatar">S</span>
+    </div>
+  </header>
+
+  <!-- ============ HOME VIEW ============ -->
+  <main id="view-home" class="view active">
+    <!-- Creative Lab banner row -->
+    <section class="hero-row">
+      <div class="hero-card hero-creative">
+        <div class="hero-tag">CREATIVE LAB</div>
+        <div class="hero-cta">See More →</div>
+      </div>
+      <div class="hero-card hero-orange">
+        <div class="hero-title">GPT MAGE ZUM NEW!</div>
+      </div>
+      <div class="hero-card hero-purple">
+        <div class="hero-title">REOAR<br/>NEW</div>
+      </div>
+      <div class="hero-card hero-blue">
+        <div class="hero-title">'25-2027</div>
+      </div>
+    </section>
+
+    <!-- Greeting + quick entries -->
+    <section class="greeting">
+      <h1>Hi, sidonzhang! How can Meshy help you today?</h1>
+      <div class="quick-actions">
+        <button class="qa-btn"><span>🖼️</span> Image to 3D <small>Generate 3D models from images</small></button>
+        <button class="qa-btn"><span>📝</span> Text to 3D <small>Describe what you want to create</small></button>
+        <button class="qa-btn"><span>🎨</span> Text to Image <small>Generate images from text</small></button>
+        <button class="qa-btn"><span>🎬</span> Image to Video <small>Animate images into video</small></button>
+      </div>
+    </section>
+
+    <!-- ============ NEW: TEMPLATE MODULE ============ -->
+    <section class="module template-module">
+      <div class="module-header">
+        <div class="module-title-row">
+          <h2 class="module-title">Template</h2>
+          <div class="module-tools">
+            <button class="tool-btn" id="filter-btn" title="Filter">
+              <span>⚙</span> Filter
+            </button>
+            <div class="search-wrap" id="search-wrap">
+              <button class="tool-btn" id="search-btn" title="Search">🔍</button>
+              <input type="text" class="search-input" placeholder="Search templates: e.g. 'low poly tree', 'sci-fi gun'..." />
+              <div class="search-suggest">
+                <div class="suggest-label">Suggested:</div>
+                <span class="suggest-chip">stylized character</span>
+                <span class="suggest-chip">low poly tree</span>
+                <span class="suggest-chip">sci-fi weapon</span>
+                <span class="suggest-chip">voxel building</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-row">
+          <div class="tab-major" id="major-tabs">
+            <button class="major-tab active" data-major="game">Game</button>
+            <button class="major-tab" data-major="print">3D Printing</button>
+          </div>
+          <div class="tab-divider"></div>
+          <div class="tab-style" id="style-tabs">
+            <button class="style-tab active" data-style="all">All</button>
+            <button class="style-tab" data-style="low-poly">Low Poly</button>
+            <button class="style-tab" data-style="stylized">Stylized</button>
+            <button class="style-tab" data-style="realistic">Realistic</button>
+            <button class="style-tab" data-style="voxel">Voxel</button>
+            <button class="style-tab" data-style="sci-fi">Sci-Fi / Cyberpunk</button>
+          </div>
+          <button class="view-more-btn" data-go="templates">View More →</button>
+        </div>
+      </div>
+
+      <!-- Single-row template cards on home -->
+      <div class="card-row" id="home-template-cards"></div>
+    </section>
+
+    <!-- ============ COMMUNITY SPOTLIGHT (existing, mocked) ============ -->
+    <section class="module">
+      <div class="module-header">
+        <div class="module-title-row">
+          <h2 class="module-title">Community Spotlight</h2>
+        </div>
+        <div class="tab-row">
+          <button class="style-tab active">#meshymakers</button>
+          <button class="style-tab">3D Printing</button>
+          <button class="style-tab">3D Open Application</button>
+          <button class="style-tab">Collections</button>
+          <button class="style-tab">User Stories</button>
+        </div>
+      </div>
+      <div class="card-row" id="community-cards"></div>
+    </section>
+  </main>
+
+  <!-- ============ DEDICATED TEMPLATE PAGE ============ -->
+  <main id="view-templates" class="view">
+    <div class="page-back">
+      <button class="link-btn" data-go="home">← Back to Home</button>
+      <h1 class="page-title">Templates</h1>
+      <p class="page-sub">Browse 30+ community-curated templates. Pick one and generate models with your own prompt — texture, style and parameters are inherited from the template.</p>
+    </div>
+
+    <section class="module template-module">
+      <div class="module-header">
+        <div class="module-title-row">
+          <div class="module-tools">
+            <button class="tool-btn"><span>⚙</span> Filter</button>
+            <div class="search-wrap open">
+              <button class="tool-btn">🔍</button>
+              <input type="text" class="search-input" placeholder="Search templates..." />
+            </div>
+          </div>
+        </div>
+        <div class="tab-row">
+          <div class="tab-major">
+            <button class="major-tab active" data-major="game">Game</button>
+            <button class="major-tab" data-major="print">3D Printing</button>
+          </div>
+          <div class="tab-divider"></div>
+          <div class="tab-style" id="page-style-tabs">
+            <button class="style-tab active" data-style="all">All</button>
+            <button class="style-tab" data-style="low-poly">Low Poly</button>
+            <button class="style-tab" data-style="stylized">Stylized</button>
+            <button class="style-tab" data-style="realistic">Realistic</button>
+            <button class="style-tab" data-style="voxel">Voxel</button>
+            <button class="style-tab" data-style="sci-fi">Sci-Fi / Cyberpunk</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-grid" id="page-template-cards"></div>
+    </section>
+  </main>
+
+  <!-- ============ GENERATION MODAL ============ -->
+  <div id="gen-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-frame">
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-mode="single">Single Generation</button>
+          <button class="modal-tab" data-mode="batch">Batch Generation</button>
+        </div>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+
+      <!-- Body shared shell; rendered dynamically -->
+      <div class="modal-body" id="modal-body"></div>
+
+      <div class="modal-footer">
+        <div class="modal-credit">
+          <span>Cost:</span>
+          <span id="credit-cost" class="credit-pill">⚡ 5</span>
+        </div>
+        <button id="generate-btn" class="primary-btn">Generate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BULK UPLOAD MODAL (within batch) ============ -->
+  <div id="bulk-modal" class="modal-overlay tiny" aria-hidden="true">
+    <div class="modal-frame small">
+      <div class="modal-header">
+        <h3>Bulk Upload</h3>
+        <button class="modal-close" id="bulk-close">✕</button>
+      </div>
+      <div class="bulk-body">
+        <button class="bulk-option" data-bulk="feishu">
+          <div class="bulk-icon">📄</div>
+          <div>
+            <div class="bulk-title">Upload Feishu Doc</div>
+            <div class="bulk-sub">Paste a Feishu doc link with prompts and references in tabular form. <a href="#" onclick="event.preventDefault(); alert('(demo) Would open the Feishu template doc in a new tab.');">View template doc →</a></div>
+          </div>
+        </button>
+        <button class="bulk-option" data-bulk="excel">
+          <div class="bulk-icon">📊</div>
+          <div>
+            <div class="bulk-title">Upload Excel File</div>
+            <div class="bulk-sub">Upload a .xlsx file. Columns: prompt, reference_image_url, asset_name. <a href="#" onclick="event.preventDefault(); alert('(demo) Would download the Excel template.');">Download template →</a></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WORKSPACE (full-page view, mimics meshy.ai) ============ -->
+  <main id="view-workspace" class="view view-workspace">
+    <div class="ws-layout">
+      <!-- Left icon rail -->
+      <aside class="ws-rail">
+        <div class="ws-rail-item ws-rail-top">
+          <span class="ws-rail-icon">▦</span><span class="ws-rail-label">Assets</span>
+        </div>
+        <div class="ws-rail-item active">
+          <span class="ws-rail-icon">🖼️</span><span class="ws-rail-label">Image</span>
+        </div>
+        <div class="ws-rail-item">
+          <span class="ws-rail-icon">📦</span><span class="ws-rail-label">Model</span>
+        </div>
+        <div class="ws-rail-item">
+          <span class="ws-rail-icon">🖨️</span><span class="ws-rail-label">Print</span>
+        </div>
+        <div class="ws-rail-item">
+          <span class="ws-rail-icon">🏃</span><span class="ws-rail-label">Animate</span>
+        </div>
+        <div class="ws-rail-bottom">
+          <span class="ws-rail-icon">🪙</span><span class="ws-rail-label">Vote Model</span>
+        </div>
+      </aside>
+
+      <!-- Configuration panel — content swapped by mode -->
+      <aside class="ws-config" id="ws-config"></aside>
+
+      <!-- 3D viewport -->
+      <section class="ws-canvas">
+        <div class="ws-toast" id="ws-toast" hidden>
+          <span class="ws-toast-tick">✓</span> Task created successfully
+        </div>
+        <button
+          id="share-video-btn"
+          class="share-video-btn"
+          disabled
+          title="Available once generation completes — produces a multi-angle rotation video you can share."
+        >
+          <span class="svb-icon">🎬</span>
+          <span class="svb-text">Share as Video</span>
+          <span class="svb-hint">Waiting for model…</span>
+        </button>
+        <div class="ws-grid"></div>
+        <div class="ws-canvas-footer">
+          <span class="ws-canvas-footer-link">↧ Reuse prompt</span>
+          <span class="ws-canvas-footer-icon">🍂</span>
+          <span class="ws-canvas-footer-actions">
+            <span>👍</span><span>👎</span>
+            <span>↕</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Right gallery panel -->
+      <aside class="ws-gallery">
+        <div class="ws-gallery-head">
+          <div class="ws-gallery-search">🔎 Search my generation</div>
+          <button class="ws-upload-btn">📤 Upload</button>
+        </div>
+        <div class="ws-filter-row">
+          <span class="ws-filter-icon active">▦</span>
+          <span class="ws-filter-icon">📦</span>
+          <span class="ws-filter-icon">🎨</span>
+          <span class="ws-filter-icon">🏃</span>
+          <span class="ws-filter-divider">|</span>
+          <span class="ws-filter-icon">▽</span>
+          <span class="ws-filter-spacer"></span>
+          <span class="ws-filter-icon">☑</span>
+        </div>
+        <div class="ws-gallery-grid" id="ws-gallery-grid"></div>
+        <div class="ws-pagination">
+          <span>≡</span><span>▦</span>
+          <span class="ws-page-arrows">« ‹ <b>1/1</b> › »</span>
+          <span class="ws-page-size">20 ⌄</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============ SHARE VIDEO MODAL ============ -->
+  <div id="share-video-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-frame share-video-frame">
+      <div class="modal-header">
+        <h3>Share as Video</h3>
+        <button class="modal-close" id="share-video-close">✕</button>
+      </div>
+      <div class="share-video-body">
+        <!-- Video preview stage -->
+        <div class="svp-stage" id="svp-stage">
+          <div class="svp-rec-dot"><span></span> REC</div>
+          <div class="svp-shutter" id="svp-shutter"></div>
+          <div class="svp-scene">
+            <div class="svp-floor"></div>
+            <div class="svp-model" id="svp-model">
+              <div class="svp-model-face front"></div>
+              <div class="svp-model-face back"></div>
+              <div class="svp-model-face right"></div>
+              <div class="svp-model-face left"></div>
+              <div class="svp-model-face top"></div>
+              <div class="svp-model-face bottom"></div>
+            </div>
+          </div>
+          <div class="svp-overlay-watermark">⬢ meshy.ai</div>
+          <div class="svp-status" id="svp-status">
+            <div class="svp-spinner"></div>
+            <span>Generating share video…</span>
+          </div>
+          <div class="svp-progress-bar"><div class="svp-progress-fill" id="svp-progress-fill"></div></div>
+          <div class="svp-angle-label" id="svp-angle-label">Front view</div>
+        </div>
+
+        <!-- Share controls (visible when ready) -->
+        <div class="svp-controls" id="svp-controls" hidden>
+          <div class="svp-link-row">
+            <input type="text" class="svp-link-input" id="svp-link-input" readonly value="https://meshy.ai/v/xK4d-9p2Lz" />
+            <button class="svp-link-btn" id="svp-copy-btn">📋 Copy</button>
+          </div>
+          <div class="svp-share-row">
+            <button class="svp-share-btn"><span>⬇</span> Download MP4</button>
+            <button class="svp-share-btn"><span>𝕏</span> X / Twitter</button>
+            <button class="svp-share-btn"><span>👾</span> Discord</button>
+            <button class="svp-share-btn"><span>📱</span> TikTok</button>
+            <button class="svp-share-btn"><span>📌</span> Embed</button>
+          </div>
+          <div class="svp-meta">
+            <span>📐 1080×1080</span>
+            <span>⏱ 6s</span>
+            <span>🎞 6 angles</span>
+            <span>💾 4.2 MB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

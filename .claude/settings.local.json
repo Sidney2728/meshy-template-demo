@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/sidney/.claude/**)",
+      "Bash(curl -s https://api.github.com/repos/eze-is/web-access)",
+      "Bash(mkdir -p ~/.claude/skills)",
+      "Bash(git clone *)",
+      "Bash(node ~/.claude/skills/web-access/scripts/check-deps.mjs)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(brew list *)",
+      "Bash(brew install *)",
+      "Bash(pdfinfo /Users/sidney/Desktop/Meshy模板demo.pdf)",
+      "Bash(python3 -m http.server 5188)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5188/index.html)",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(python3 -c \"import json; json.load\\(open\\('/Users/sidney/.claude/settings.json'\\)\\)\")",
+      "Bash(node --check script.js)",
+      "Bash(curl -s -o /dev/null -w \"HTTP=%{http_code}\\\\n\" http://localhost:5188/index.html)",
+      "Bash(curl -s http://localhost:5188/index.html)",
+      "Bash(curl -s http://localhost:5188/script.js)",
+      "Bash(gh auth *)",
+      "Bash(git config *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
